@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Energy Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+ 
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>⚡ Energy AI</h2>
+    <ul>
+      <li class="active">Dashboard</li>
+      <li>Analysis</li>
+      <li>Reports</li>
+    </ul>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+
+    <h1>Energy Dashboard</h1>
+
+    <div class="grid">
+
+      <!-- Input Card -->
+      <div class="card">
+        <h3>Enter Data</h3>
+      
+        <!-- 🔥 BILL UPLOAD -->
+        <label>Upload Electricity Bill:</label>
+        <input type="file" id="billUpload" accept="image/*">
+        <button onclick="processBill()">📄 Extract Data</button>
+      
+        <!-- 🔥 MANUAL INPUT -->
+        <input type="number" id="actual" placeholder="Actual Units">
+        <input type="number" id="expected" placeholder="Expected Units">
+        <input type="number" id="cost" placeholder="Cost per Unit">
+      
+        <!-- 🔥 ANALYZE -->
+        <button onclick="calculate()">Analyze</button>
+      
+        <!-- 🔥 DOWNLOAD -->
+        <button onclick="downloadPDF()">📄 Download PDF</button>
+      </div>
+
+      <!-- Result Card -->
+      <div class="card">
+        <h3>AI Analysis</h3>
+        <p id="result"></p>
+        <p id="ai"></p>
+      </div>
+
+      <!-- Charts Section -->
+      <div class="card full">
+        <h3>Energy Analytics</h3>
+      
+        <div class="charts">
+      
+          <div class="chart-box">
+            <h4>Usage Comparison</h4>
+            <canvas id="barChart"></canvas>
+          </div>
+      
+          <div class="chart-box">
+            <h4>Energy Distribution</h4>
+            <canvas id="pieChart"></canvas>
+          </div>
+      
+          <div class="chart-box">
+            <h4>Usage Trend</h4>
+            <canvas id="lineChart"></canvas>
+          </div>
+      
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
